@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="800" height="450" fill="#ffffff"/>
+  <style>text{font-family:Arial,sans-serif;fill:#0f172a}.label{font-size:17px}.title{font-size:22px;font-weight:bold}</style>
+  <text x="400" y="45" text-anchor="middle" class="title">Модуль задач</text>
+  <circle cx="90" cy="145" r="24" fill="none" stroke="#334155" stroke-width="3"/>
+  <path d="M90 169 V245 M90 190 L55 220 M90 190 L125 220 M90 245 L65 290 M90 245 L115 290" fill="none" stroke="#334155" stroke-width="3"/>
+  <text x="90" y="325" text-anchor="middle" class="label">Пользователь</text>
+  <rect x="210" y="75" width="550" height="320" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <g fill="#dcfce7" stroke="#16a34a" stroke-width="2">
+    <ellipse cx="380" cy="145" rx="120" ry="40"/><ellipse cx="625" cy="145" rx="120" ry="40"/>
+    <ellipse cx="380" cy="275" rx="120" ry="40"/><ellipse cx="625" cy="275" rx="120" ry="40"/>
+  </g>
+  <g text-anchor="middle" class="label"><text x="380" y="152">Добавить задачу</text><text x="625" y="152">Посмотреть задачи</text><text x="380" y="282">Отметить выполнение</text><text x="625" y="282">Удалить задачу</text></g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M125 195 L260 145"/><path d="M125 205 L505 145"/><path d="M125 220 L260 275"/><path d="M125 230 L505 275"/></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <style>text{font-family:Arial,sans-serif;fill:#0f172a}.box{font-size:18px;text-anchor:middle}.title{font-size:24px;font-weight:bold;text-anchor:middle}.small{font-size:15px;text-anchor:middle}</style>
+  <text x="500" y="45" class="title">Модульная схема DayPlanner</text>
+  <g fill="#e0f2fe" stroke="#0284c7" stroke-width="2">
+    <rect x="55" y="180" width="180" height="85" rx="12"/><rect x="330" y="180" width="220" height="85" rx="12"/>
+    <rect x="650" y="180" width="220" height="85" rx="12"/><rect x="650" y="390" width="220" height="85" rx="12"/>
+    <rect x="330" y="390" width="220" height="85" rx="12"/>
+  </g>
+  <g class="box"><text x="145" y="215">Консольный интерфейс</text><text x="145" y="242" class="small">src/main.cpp</text>
+  <text x="440" y="215">TaskManager</text><text x="440" y="242" class="small">бизнес-логика</text>
+  <text x="760" y="215">FileStorage</text><text x="760" y="242" class="small">чтение и запись</text>
+  <text x="760" y="425">Task</text><text x="760" y="452" class="small">модель и валидация</text>
+  <text x="440" y="425">Reminders</text><text x="440" y="452" class="small">активные напоминания</text></g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M235 222 H325"/><path d="M550 222 H645"/><path d="M760 265 V385"/>
+    <path d="M440 265 V385"/><path d="M650 432 H555"/>
+  </g>
+  <text x="500" y="550" class="small">CLI → бизнес-логика → хранилище → модель задачи</text>
+</svg>

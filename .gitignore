@@ -1,0 +1,7 @@
+build/
+build-*/
+data/*.txt
+data/*.tmp
+*.user
+*.suo
+.vs/

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="520" fill="#ffffff"/>
+  <style>text{font-family:Arial,sans-serif;fill:#0f172a}.label{font-size:16px}.title{font-size:22px;font-weight:bold}.actor{font-size:17px}</style>
+  <rect x="250" y="35" width="610" height="445" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="555" y="70" text-anchor="middle" class="title">DayPlanner</text>
+  <circle cx="105" cy="170" r="25" fill="none" stroke="#334155" stroke-width="3"/>
+  <path d="M105 195 V275 M105 220 L65 250 M105 220 L145 250 M105 275 L75 325 M105 275 L135 325" fill="none" stroke="#334155" stroke-width="3"/>
+  <text x="105" y="360" text-anchor="middle" class="actor">Пользователь</text>
+  <g fill="#e0f2fe" stroke="#0284c7" stroke-width="2">
+    <ellipse cx="420" cy="140" rx="115" ry="38"/><ellipse cx="680" cy="140" rx="115" ry="38"/>
+    <ellipse cx="420" cy="255" rx="115" ry="38"/><ellipse cx="680" cy="255" rx="115" ry="38"/>
+    <ellipse cx="550" cy="380" rx="135" ry="42"/>
+  </g>
+  <g text-anchor="middle" class="label">
+    <text x="420" y="147">Добавить задачу</text><text x="680" y="147">Посмотреть план</text>
+    <text x="420" y="262">Отметить выполнение</text><text x="680" y="262">Удалить задачу</text>
+    <text x="550" y="387">Посмотреть напоминания</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M145 220 L300 140"/><path d="M145 220 L560 140"/><path d="M145 235 L300 255"/>
+    <path d="M145 245 L560 255"/><path d="M145 260 L415 380"/>
+  </g>
+</svg>
