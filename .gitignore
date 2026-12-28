@@ -1,7 +1,11 @@
-build/
-build-*/
+.vs/
+bin/
+obj/
+Debug/
+Release/
+x64/
+Win32/
 data/*.txt
 data/*.tmp
 *.user
 *.suo
-.vs/

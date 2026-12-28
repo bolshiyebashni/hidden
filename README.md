@@ -1,6 +1,6 @@
 # DayPlanner
 
-Учебный проект к лабораторной работе 8 «Технологии разработки ПО. Командная работа над проектом». Release 1.0 — консольный планировщик дел на день.
+Учебный проект к лабораторной работе 8 «Технологии разработки ПО. Командная работа над проектом». Release 1.0 — консольный планировщик дел на день, оформленный как нативное решение Visual Studio 2022.
 
 ## Концепция
 
@@ -19,80 +19,85 @@ DayPlanner позволяет создать задачу на конкретн�
 
 ## Технологии
 
-- C++17;
-- CMake 3.16+;
-- стандартная библиотека: `std::filesystem`, `std::quoted`, контейнеры STL;
-- система контроля версий Git (локальный репозиторий включён в пакет; удалённый GitHub-репозиторий нужно создать командой).
+- Visual Studio 2022, инструментальная платформа MSVC v143;
+- C++17 и стандартная библиотека STL;
+- Windows 10 SDK;
+- консольное приложение Windows;
+- система контроля версий Git.
+
+Готовые бинарные файлы в проект не включены. Сборка выполняется непосредственно в Visual Studio.
 
 ## Структура проекта
 
 ```text
 day_planner/
-├── CMakeLists.txt
-├── include/day_planner/       # заголовочные файлы модулей
-├── src/                       # реализация и консольный интерфейс
-├── tests/test_main.cpp        # автоматические тесты
-├── docs/                      # документация и Scrum-материалы
-├── diagrams/                  # SVG-диаграммы
-├── report/index.html          # HTML-отчёт для лидера команды
-└── data/                      # файл данных создаётся при запуске
+├── DayPlanner.sln                 # решение Visual Studio
+├── DayPlanner.vcxproj             # консольное приложение
+├── DayPlanner.vcxproj.filters     # фильтры обозревателя решений
+├── DayPlannerTests.vcxproj        # проект автоматических тестов
+├── DayPlannerTests.vcxproj.filters
+├── include/day_planner/           # заголовочные файлы модулей
+├── src/                           # реализация и консольный интерфейс
+├── tests/test_main.cpp            # автоматические тесты
+├── docs/                          # документация и Scrum-материалы
+├── diagrams/                      # SVG-диаграммы
+├── report/index.html              # HTML-отчёт для лидера команды
+└── data/                          # файл данных создаётся при запуске
 ```
 
-## Сборка
+## Открытие и сборка в Visual Studio
 
-### Linux / macOS
+1. Установите Visual Studio 2022 с рабочей нагрузкой **Разработка классических приложений на C++** (`Desktop development with C++`) и Windows 10 SDK.
+2. Откройте файл [DayPlanner.sln](DayPlanner.sln) через **File → Open → Project/Solution**.
+3. В обозревателе решений нажмите правой кнопкой на проект **DayPlanner** и выберите **Set as Startup Project**.
+4. Выберите конфигурацию **Debug x64** или **Release x64**.
+5. Выберите **Build → Build Solution** или нажмите **F7**.
 
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
+## Запуск из Visual Studio
+
+Назначьте проект **DayPlanner** запускаемым, затем откройте **Project → Properties → Debugging → Command Arguments** и укажите нужную команду.
+
+Примеры аргументов:
+
+```text
+add "Повторить C++" --date 2026-12-24 --time 09:30 --reminder "Взять конспект"
 ```
 
-### Visual Studio
-
-Установите рабочую нагрузку **Desktop development with C++**. Откройте `CMakeLists.txt` в Visual Studio либо сгенерируйте проект:
-
-```bash
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
+```text
+list --date 2026-12-24
 ```
 
-## Запуск
-
-```bash
-# Добавить задачу
-./build/day_planner add "Повторить C++" --date 2026-12-24 --time 09:30 --reminder "Взять конспект"
-
-# Показать задачи на дату
-./build/day_planner list --date 2026-12-24
-
-# Показать все задачи
-./build/day_planner list --all
-
-# Отметить задачу выполненной (ID берётся из списка)
-./build/day_planner complete ИДЕНТИФИКАТОР
-
-# Показать активные напоминания
-./build/day_planner reminders --date 2026-12-24
-
-# Удалить задачу
-./build/day_planner delete ИДЕНТИФИКАТОР
+```text
+list --all
 ```
 
-Для Windows исполнимый файл может находиться в `build/Release/day_planner.exe` или `build/Debug/day_planner.exe`.
+```text
+reminders --date 2026-12-24
+```
 
-По умолчанию данные хранятся в `data/tasks.txt`. Другой файл можно указать параметром:
+```text
+complete ИДЕНТИФИКАТОР
+```
 
-```bash
-./build/day_planner --storage /tmp/my_tasks.txt list --all
+```text
+delete ИДЕНТИФИКАТОР
+```
+
+После ввода аргументов запустите приложение клавишей **F5** (с отладкой) или **Ctrl+F5** (без отладки). ID задачи отображается в списке после команды `list`.
+
+По умолчанию данные хранятся в `data/tasks.txt` относительно рабочей папки процесса. Другой файл можно указать через `--storage`, например:
+
+```text
+--storage my_tasks.txt list --all
 ```
 
 Также поддерживается переменная окружения `DAYPLANNER_STORAGE`.
 
-## Тестирование
+## Тестирование в Visual Studio
 
-```bash
-ctest --test-dir build --output-on-failure
-```
+1. Назначьте проект **DayPlannerTests** запускаемым.
+2. Соберите решение и запустите проект клавишей **Ctrl+F5**.
+3. В консоли должно появиться сообщение `All tests passed`.
 
 Тесты проверяют добавление и загрузку данных, фильтрацию, выполнение и удаление задач, напоминания, валидацию и повреждённое хранилище. Ручные позитивные и негативные сценарии описаны в [docs/test_cases.md](docs/test_cases.md).
 
