@@ -25,7 +25,7 @@ DayPlanner позволяет создать задачу на конкретн�
 - консольное приложение Windows;
 - система контроля версий Git.
 
-Готовые бинарные файлы в проект не включены. Сборка выполняется непосредственно в Visual Studio.
+Основная сборка выполняется непосредственно в Visual Studio. Отдельный готовый файл Windows x64 сохранён в [`artifacts/day_planner.exe`](artifacts/day_planner.exe); он не участвует в сборке решения и не добавлен в Git.
 
 ## Структура проекта
 
@@ -36,6 +36,7 @@ day_planner/
 ├── DayPlanner.vcxproj.filters     # фильтры обозревателя решений
 ├── DayPlannerTests.vcxproj        # проект автоматических тестов
 ├── DayPlannerTests.vcxproj.filters
+├── artifacts/day_planner.exe      # отдельный готовый Windows-файл
 ├── include/day_planner/           # заголовочные файлы модулей
 ├── src/                           # реализация и консольный интерфейс
 ├── tests/test_main.cpp            # автоматические тесты
