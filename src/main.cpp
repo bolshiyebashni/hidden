@@ -3,6 +3,14 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <vector>
+
+#if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#include <shellapi.h>
+#endif
 
 #include "day_planner/reminders.hpp"
 #include "day_planner/service.hpp"
@@ -67,7 +75,7 @@ std::string read_task_id(int argc, char* argv[], int& index) {
 
 } // namespace
 
-int main(int argc, char* argv[]) {
+int program_main(int argc, char* argv[]) {
     try {
         fs::path storage = default_storage();
         int index = 1;
@@ -182,4 +190,53 @@ int main(int argc, char* argv[]) {
         std::cerr << "Ошибка: " << error.what() << '\n';
         return 1;
     }
+}
+
+#if defined(_WIN32)
+namespace {
+
+std::string wide_to_utf8(const wchar_t* value) {
+    const int size = WideCharToMultiByte(CP_UTF8, 0, value, -1, nullptr, 0, nullptr, nullptr);
+    if (size <= 1) {
+        return {};
+    }
+    std::vector<char> buffer(static_cast<std::size_t>(size));
+    const int written = WideCharToMultiByte(
+        CP_UTF8, 0, value, -1, buffer.data(), size, nullptr, nullptr);
+    if (written <= 1) {
+        return {};
+    }
+    return std::string(buffer.data(), static_cast<std::size_t>(written - 1));
+}
+
+} // namespace
+#endif
+
+int main(int argc, char* argv[]) {
+#if defined(_WIN32)
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+    int wide_argc = 0;
+    wchar_t** wide_argv = CommandLineToArgvW(GetCommandLineW(), &wide_argc);
+    if (wide_argv == nullptr) {
+        return program_main(argc, argv);
+    }
+
+    std::vector<std::string> arguments;
+    arguments.reserve(static_cast<std::size_t>(wide_argc));
+    for (int i = 0; i < wide_argc; ++i) {
+        arguments.push_back(wide_to_utf8(wide_argv[i]));
+    }
+    LocalFree(wide_argv);
+
+    std::vector<char*> argument_pointers;
+    argument_pointers.reserve(arguments.size());
+    for (auto& argument : arguments) {
+        argument_pointers.push_back(argument.data());
+    }
+    return program_main(static_cast<int>(argument_pointers.size()), argument_pointers.data());
+#else
+    return program_main(argc, argv);
+#endif
 }

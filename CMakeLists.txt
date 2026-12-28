@@ -21,6 +21,9 @@ endif()
 
 add_executable(day_planner src/main.cpp)
 target_link_libraries(day_planner PRIVATE day_planner_core)
+if(WIN32)
+    target_link_libraries(day_planner PRIVATE shell32)
+endif()
 
 enable_testing()
 add_executable(day_planner_tests tests/test_main.cpp)
